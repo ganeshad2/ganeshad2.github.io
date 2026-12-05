@@ -1,878 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dinoyan • Hardware Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Product+Sans&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --blue: #4285f4;
-            --red: #ea4335;
-            --yellow: #fbbc04;
-            --green: #34a853;
-            --dark: #202124;
-            --grey-dark: #5f6368;
-            --grey-medium: #80868b;
-            --grey-light: #dadce0;
-            --grey-bg: #f8f9fa;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--dark);
-            background: var(--white);
-            line-height: 1.6;
-        }
-
-        /* Top Bar */
-        .top-bar {
-            background: var(--white);
-            border-bottom: 1px solid var(--grey-light);
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.08);
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .google-dots {
-            display: flex;
-            gap: 4px;
-        }
-
-        .g-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .profile-section {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .profile-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--blue);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-        }
-
-        /* Hero */
-        .hero {
-            padding: 120px 48px 80px;
-            background: linear-gradient(180deg, var(--grey-bg) 0%, var(--white) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(66, 133, 244, 0.12), transparent 70%);
-            border-radius: 50%;
-        }
-
-        .hero-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .greeting {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1rem;
-            color: var(--grey-dark);
-            margin-bottom: 16px;
-        }
-
-        .hero-name {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 5rem;
-            font-weight: 400;
-            margin-bottom: 24px;
-            color: var(--dark);
-            line-height: 1;
-        }
-
-        .name-letter {
-            display: inline-block;
-            transition: transform 0.3s;
-        }
-
-        .name-letter:hover {
-            transform: translateY(-10px);
-        }
-
-        .name-letter:nth-child(1) { color: var(--blue); }
-        .name-letter:nth-child(2) { color: var(--red); }
-        .name-letter:nth-child(3) { color: var(--yellow); }
-        .name-letter:nth-child(4) { color: var(--green); }
-        .name-letter:nth-child(5) { color: var(--blue); }
-        .name-letter:nth-child(6) { color: var(--red); }
-        .name-letter:nth-child(7) { color: var(--yellow); }
-
-        .hero-role {
-            font-size: 1.75rem;
-            color: var(--grey-dark);
-            margin-bottom: 16px;
-            font-weight: 300;
-        }
-
-        .hero-location {
-            font-size: 1rem;
-            color: var(--grey-medium);
-            margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .location-icon {
-            width: 20px;
-            height: 20px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .g-button {
-            padding: 10px 24px;
-            border-radius: 4px;
-            font-family: 'Roboto', sans-serif;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .g-button-filled {
-            background: var(--blue);
-            color: white;
-        }
-
-        .g-button-filled:hover {
-            background: #1a73e8;
-            box-shadow: 0 1px 2px 0 rgba(66, 133, 244, 0.3), 0 1px 3px 1px rgba(66, 133, 244, 0.15);
-        }
-
-        .g-button-outlined {
-            background: white;
-            color: var(--blue);
-            border: 1px solid var(--grey-light);
-        }
-
-        .g-button-outlined:hover {
-            background: var(--grey-bg);
-            border-color: var(--grey-medium);
-        }
-
-        /* Main Content */
-        .main-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 64px 48px;
-        }
-
-        /* Section */
-        .content-section {
-            margin-bottom: 72px;
-            scroll-margin-top: 80px;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 32px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--grey-light);
-        }
-
-        .section-icon {
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .section-title {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 2rem;
-            font-weight: 400;
-            color: var(--dark);
-        }
-
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 40px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 8px;
-            bottom: 8px;
-            width: 2px;
-            background: linear-gradient(180deg, var(--blue), var(--red), var(--yellow), var(--green));
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 48px;
-            background: white;
-            padding: 24px;
-            border-radius: 8px;
-            border: 1px solid var(--grey-light);
-            transition: all 0.2s;
-        }
-
-        .timeline-item:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-            transform: translateX(8px);
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -32px;
-            top: 24px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 0 0 2px;
-        }
-
-        .timeline-item:nth-child(1) .timeline-dot { 
-            background: var(--blue);
-            box-shadow: 0 0 0 2px var(--blue);
-        }
-
-        .timeline-item:nth-child(2) .timeline-dot { 
-            background: var(--red);
-            box-shadow: 0 0 0 2px var(--red);
-        }
-
-        .company-header {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .company-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            background: var(--grey-bg);
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .company-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .company-info {
-            flex: 1;
-        }
-
-        .job-title {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1.25rem;
-            color: var(--dark);
-            margin-bottom: 4px;
-        }
-
-        .company-name {
-            font-size: 1rem;
-            color: var(--blue);
-            font-weight: 500;
-        }
-
-        .job-details {
-            display: flex;
-            gap: 24px;
-            color: var(--grey-dark);
-            font-size: 0.875rem;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .job-detail {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .skill-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-pill {
-            background: var(--grey-bg);
-            padding: 6px 16px;
-            border-radius: 16px;
-            font-size: 0.813rem;
-            color: var(--grey-dark);
-            font-weight: 500;
-            border: 1px solid var(--grey-light);
-        }
-
-        /* Education Card */
-        .edu-card {
-            background: linear-gradient(135deg, var(--green) 0%, #2d8a4a 100%);
-            color: white;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(52, 168, 83, 0.2);
-        }
-
-        .edu-icon {
-            width: 64px;
-            height: 64px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            font-size: 2rem;
-        }
-
-        .edu-degree {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-        }
-
-        .edu-school {
-            font-size: 1.125rem;
-            margin-bottom: 8px;
-            opacity: 0.95;
-        }
-
-        .edu-date {
-            font-size: 0.875rem;
-            opacity: 0.85;
-        }
-
-        /* Interests Grid */
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .interest-item {
-            background: white;
-            padding: 24px;
-            border-radius: 8px;
-            border: 1px solid var(--grey-light);
-            transition: all 0.2s;
-            text-align: center;
-        }
-
-        .interest-item:hover {
-            border-color: var(--blue);
-            box-shadow: 0 4px 8px rgba(66, 133, 244, 0.12);
-            transform: translateY(-4px);
-        }
-
-        .interest-emoji {
-            font-size: 2.5rem;
-            margin-bottom: 12px;
-            display: block;
-        }
-
-        .interest-name {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1rem;
-            color: var(--dark);
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--grey-light);
-            transition: all 0.2s;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .project-card:hover {
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-            transform: translateY(-4px);
-        }
-
-        .project-header {
-            height: 8px;
-        }
-
-        .project-header.blue { background: var(--blue); }
-        .project-header.red { background: var(--red); }
-        .project-header.yellow { background: var(--yellow); }
-
-        .project-body {
-            padding: 24px;
-        }
-
-        .project-name {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1.25rem;
-            color: var(--dark);
-            margin-bottom: 8px;
-        }
-
-        .project-tech {
-            display: inline-block;
-            background: var(--blue);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
-
-        .project-desc {
-            color: var(--grey-dark);
-            font-size: 0.875rem;
-            line-height: 1.5;
-            margin-bottom: 16px;
-        }
-
-        .project-link {
-            color: var(--blue);
-            font-size: 0.875rem;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-        }
-
-        .contact-item {
-            background: white;
-            border: 1px solid var(--grey-light);
-            border-radius: 8px;
-            padding: 24px;
-            text-align: center;
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .contact-item:hover {
-            border-color: var(--blue);
-            box-shadow: 0 4px 8px rgba(66, 133, 244, 0.12);
-        }
-
-        .contact-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .contact-icon.blue { background: rgba(66, 133, 244, 0.1); }
-        .contact-icon.red { background: rgba(234, 67, 53, 0.1); }
-        .contact-icon.green { background: rgba(52, 168, 83, 0.1); }
-
-        .contact-label {
-            font-family: 'Product Sans', sans-serif;
-            font-size: 1rem;
-            color: var(--dark);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--grey-bg);
-            padding: 48px 48px 32px;
-            margin-top: 80px;
-        }
-
-        .footer-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .footer-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-
-        .footer-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .footer-text {
-            color: var(--grey-dark);
-            font-size: 0.875rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero {
-                padding: 80px 24px 60px;
-            }
-
-            .hero-name {
-                font-size: 3rem;
-            }
-
-            .main-content {
-                padding: 48px 24px;
-            }
-
-            .timeline {
-                padding-left: 32px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Utility */
-        .icon {
-            width: 20px;
-            height: 20px;
-            display: inline-block;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinoyan • Hardware Engineer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--bg:#fbfbfd;--panel:#f5f5f7;
+  --black:#000;--silicon:#0a0a0c;--blue:#0071e3;--link:#2997ff;--copper:#b87333;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.47;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;height:48px;display:flex;align-items:center;justify-content:center;gap:36px;
+  background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08);font-size:12px}
+nav .brand{font-weight:600;font-size:14px;margin-right:auto;position:absolute;left:max(22px,calc(50% - 490px))}
+nav a{color:#424245}
+nav a:hover{color:#000}
+
+/* Hero */
+.hero{text-align:center;padding:96px 22px 0;overflow:hidden}
+.hero h1{font-size:clamp(48px,9vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1.03}
+.hero .sub{font-size:clamp(21px,3vw,28px);font-weight:500;color:var(--mute);margin:14px auto 0;max-width:720px;letter-spacing:-.01em;line-height:1.2}
+.hero .loc{font-size:15px;color:var(--mute);margin-top:12px}
+.cta{display:flex;gap:22px;justify-content:center;align-items:center;margin:28px 0 0;font-size:19px}
+.btn{background:var(--blue);color:#fff;padding:11px 22px;border-radius:980px;font-size:17px}
+.btn:hover{background:#0077ed}
+.more{color:var(--blue)}
+.more:hover{text-decoration:underline}
+
+/* Chip */
+.chip-wrap{margin:72px auto 0;height:330px;display:flex;justify-content:center;align-items:flex-end}
+.chip{position:relative;width:min(340px,82vw);aspect-ratio:1;background:linear-gradient(145deg,#2a2a2d,#111113);border-radius:36px;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);transform:translateY(34%) ;}
+.pins{position:absolute;background:repeating-linear-gradient(90deg,#a8a8ae 0 7px,transparent 7px 20px);opacity:.85}
+.pins.t,.pins.b{left:36px;right:36px;height:16px}
+.pins.t{top:-16px;border-radius:3px 3px 0 0}.pins.b{bottom:-16px;border-radius:0 0 3px 3px}
+.pins.l,.pins.r{top:36px;bottom:36px;width:16px;background:repeating-linear-gradient(180deg,#a8a8ae 0 7px,transparent 7px 20px)}
+.pins.l{left:-16px}.pins.r{right:-16px}
+.die{position:absolute;inset:44px;border-radius:18px;background:
+  linear-gradient(rgba(41,151,255,.18) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(90deg,rgba(41,151,255,.18) 1px,transparent 1px) 0 0/22px 22px,
+  radial-gradient(circle at 30% 25%,#1c2a3d,#0a0f18 70%);
+  border:1px solid rgba(41,151,255,.35);display:grid;place-items:center;overflow:hidden}
+.die::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(41,151,255,.35) 50%,transparent 60%);
+  transform:translateX(-100%);animation:scan 4.5s ease-in-out 1s 2 forwards}
+@keyframes scan{to{transform:translateX(100%)}}
+.die span{font-size:64px;font-weight:700;letter-spacing:-.04em;color:#e8f2ff;position:relative;z-index:1}
+.die small{position:absolute;bottom:12px;left:14px;font:11px var(--mono);color:#6aa9e8}
+.die em{position:absolute;top:12px;right:14px;font:11px var(--mono);color:#6aa9e8;font-style:normal}
+
+/* Sections */
+section{padding:110px 22px}
+.wrap{max-width:980px;margin:0 auto}
+h2{font-size:clamp(34px,5.5vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin-bottom:12px}
+.lede{font-size:21px;color:var(--mute);max-width:620px;margin-bottom:56px;line-height:1.3;letter-spacing:-.01em}
+.dark{background:var(--silicon);color:#f5f5f7}
+.dark .lede{color:#a1a1a6}
+.grey{background:var(--panel)}
+
+/* Experience */
+.role{display:grid;grid-template-columns:72px 1fr;gap:24px;background:#161618;border-radius:28px;padding:36px;margin-bottom:20px}
+.role.now{background:linear-gradient(160deg,#17202c,#161618 60%);box-shadow:inset 0 0 0 1px rgba(41,151,255,.35)}
+.logo{width:72px;height:72px;border-radius:18px;background:#f5f5f7;display:grid;place-items:center;padding:12px}
+.logo img{width:100%;height:100%;object-fit:contain}
+.role h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.org{color:var(--link);font-size:17px;margin-top:2px}
+.meta{color:#a1a1a6;font-size:14px;margin:10px 0 18px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.live{display:inline-flex;align-items:center;gap:7px;color:#30d158}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#30d158}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:12px var(--mono);color:#d1d1d6;background:#2a2a2d;padding:5px 11px;border-radius:8px}
+
+/* Skills / interests */
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.cell{background:#fff;border-radius:24px;padding:28px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.cell b{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.cell p{font-size:14px;color:var(--mute);margin-top:8px}
+.cell i{display:block;width:34px;height:4px;border-radius:2px;background:var(--blue);margin-bottom:20px}
+
+/* Education */
+.edu{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px}
+.edu h3{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.edu p{color:var(--mute);font-size:17px;margin-top:6px}
+.edu time{font:14px var(--mono);color:var(--mute)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj{background:#fff;border-radius:28px;padding:40px;display:flex;flex-direction:column;min-height:340px;transition:transform .3s}
+.proj:hover{transform:scale(1.015)}
+.proj .tag{font:12px var(--mono);color:var(--copper);margin-bottom:14px}
+.proj h3{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.proj p{color:var(--mute);font-size:16px;flex:1}
+.proj .more{margin-top:24px;font-size:17px}
+
+/* Contact */
+.contact{text-align:center}
+.contact h2{margin-bottom:28px}
+.contact .cta{margin-top:0}
+.btn.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.btn.ghost:hover{background:rgba(41,151,255,.1)}
+
+footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:center;padding:24px 22px;border-top:1px solid var(--line)}
+
+@media(max-width:700px){
+  nav{gap:18px}nav .brand{display:none}
+  .role{grid-template-columns:1fr;padding:28px}
+  section{padding:80px 22px}
+  .chip-wrap{height:280px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.die::after{animation:none}.proj{transition:none}}
+</style>
 </head>
 <body>
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="logo-area">
-            <div class="google-dots">
-                <div class="g-dot" style="background: #4285f4;"></div>
-                <div class="g-dot" style="background: #ea4335;"></div>
-                <div class="g-dot" style="background: #fbbc04;"></div>
-                <div class="g-dot" style="background: #34a853;"></div>
-            </div>
-        </div>
-        <div class="profile-section">
-            <div class="profile-btn">D</div>
-        </div>
+
+<nav>
+  <a class="brand" href="#top">Dinoyan</a>
+  <a href="#experience">Experience</a>
+  <a href="#focus">Focus</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+  <h1>Dinoyan.</h1>
+  <p class="sub">SoC design verification and hardware test engineer.</p>
+  <p class="loc">Toronto, Ontario, Canada</p>
+  <div class="cta">
+    <a class="btn" href="resume.pdf" download>Download resume</a>
+    <a class="more" href="#experience">See experience &rsaquo;</a>
+  </div>
+  <div class="chip-wrap" aria-hidden="true">
+    <div class="chip">
+      <div class="pins t"></div><div class="pins b"></div><div class="pins l"></div><div class="pins r"></div>
+      <div class="die"><em>RTL</em><span>D</span><small>verified</small></div>
     </div>
+  </div>
+</header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="greeting">👋 Hello, I'm</div>
-            <h1 class="hero-name">
-                <span class="name-letter">D</span><span class="name-letter">i</span><span class="name-letter">n</span><span class="name-letter">o</span><span class="name-letter">y</span><span class="name-letter">a</span><span class="name-letter">n</span>
-            </h1>
-            <p class="hero-role">SoC Design Verification & Hardware Test Engineer</p>
-            <div class="hero-location">
-                <svg class="location-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                </svg>
-                Toronto, Ontario, Canada
-            </div>
-            <div class="hero-actions">
-                <a href="#experience" class="g-button g-button-filled">View Experience</a>
-                <a href="resume.pdf" download class="g-button g-button-outlined">Download Resume</a>
-            </div>
-        </div>
-    </section>
+<section class="dark" id="experience">
+  <div class="wrap">
+    <h2>Experience.</h2>
+    <p class="lede">From pre-silicon verification to production test floors.</p>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Experience -->
-        <section class="content-section" id="experience">
-            <div class="section-header">
-                <div class="section-icon">💼</div>
-                <h2 class="section-title">Experience</h2>
-            </div>
+    <article class="role now">
+      <div class="logo"><img src="AMD.png" alt="AMD"></div>
+      <div>
+        <h3>SoC Design Verification Engineer</h3>
+        <div class="org">AMD</div>
+        <div class="meta"><span class="live">May 2026 &ndash; Present</span><span>Markham, ON</span></div>
+        <div class="tags"><span>SystemVerilog</span><span>UVM</span><span>Synopsys VCS</span><span>Verdi</span><span>C++</span><span>Python</span></div>
+      </div>
+    </article>
 
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="company-header">
-                        <div class="company-icon">
-                            <img src="Tesla.png" alt="Tesla">
-                        </div>
-                        <div class="company-info">
-                            <div class="job-title">Manufacturing Test Engineering Intern</div>
-                            <div class="company-name">Tesla</div>
-                        </div>
-                    </div>
-                    <div class="job-details">
-                        <div class="job-detail">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
-                            </svg>
-                            May 2025 - Sept 2025
-                        </div>
-                        <div class="job-detail">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                            </svg>
-                            Fremont, CA
-                        </div>
-                    </div>
-                    <div class="skill-pills">
-                        <div class="skill-pill">Test Equipment Validation</div>
-                        <div class="skill-pill">Electrical Troubleshooting</div>
-                        <div class="skill-pill">CANape</div>
-                        <div class="skill-pill">Oscilloscope</div>
-                        <div class="skill-pill">Linux</div>
-                        <div class="skill-pill">UDS Diagnostics</div>
-                        <div class="skill-pill">Hardware Validation</div>
-                    </div>
-                </div>
+    <article class="role">
+      <div class="logo"><img src="Tesla.png" alt="Tesla"></div>
+      <div>
+        <h3>Manufacturing Test Engineering Intern</h3>
+        <div class="org">Tesla</div>
+        <div class="meta"><span>May 2025 &ndash; Sept 2025</span><span>Fremont, CA</span></div>
+        <div class="tags"><span>Test Equipment Validation</span><span>Electrical Troubleshooting</span><span>CANape</span><span>Oscilloscope</span><span>Linux</span><span>UDS Diagnostics</span><span>Hardware Validation</span></div>
+      </div>
+    </article>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="company-header">
-                        <div class="company-icon">
-                            <img src="AMD.png" alt="AMD">
-                        </div>
-                        <div class="company-info">
-                            <div class="job-title">SoC Design Verification & Power Analysis Intern</div>
-                            <div class="company-name">AMD</div>
-                        </div>
-                    </div>
-                    <div class="job-details">
-                        <div class="job-detail">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
-                            </svg>
-                            May 2024 - May 2025
-                        </div>
-                        <div class="job-detail">
-                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                            </svg>
-                            Markham, ON
-                        </div>
-                    </div>
-                    <div class="skill-pills">
-                        <div class="skill-pill">SystemVerilog</div>
-                        <div class="skill-pill">C++</div>
-                        <div class="skill-pill">UVM</div>
-                        <div class="skill-pill">Synopsys VCS</div>
-                        <div class="skill-pill">Verdi</div>
-                        <div class="skill-pill">PowerArtist</div>
-                        <div class="skill-pill">Python</div>
-                        <div class="skill-pill">RTL Optimization</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <article class="role">
+      <div class="logo"><img src="AMD.png" alt="AMD"></div>
+      <div>
+        <h3>SoC Design Verification &amp; Power Analysis Intern</h3>
+        <div class="org">AMD</div>
+        <div class="meta"><span>May 2024 &ndash; May 2025</span><span>Markham, ON</span></div>
+        <div class="tags"><span>SystemVerilog</span><span>C++</span><span>UVM</span><span>Synopsys VCS</span><span>Verdi</span><span>PowerArtist</span><span>Python</span><span>RTL Optimization</span></div>
+      </div>
+    </article>
+  </div>
+</section>
 
-        <!-- Education -->
-        <section class="content-section" id="education">
-            <div class="section-header">
-                <div class="section-icon">🎓</div>
-                <h2 class="section-title">Education</h2>
-            </div>
-
-            <div class="edu-card">
-                <div class="edu-icon">🏛️</div>
-                <div class="edu-degree">Bachelor of Engineering, Computer Engineering</div>
-                <div class="edu-school">McMaster University</div>
-                <div class="edu-date">Expected Graduation: April 2026</div>
-            </div>
-        </section>
-
-        <!-- Interests -->
-        <section class="content-section" id="interests">
-            <div class="section-header">
-                <div class="section-icon">⚡</div>
-                <h2 class="section-title">Interests</h2>
-            </div>
-
-            <div class="interests-grid">
-                <div class="interest-item">
-                    <span class="interest-emoji">🎮</span>
-                    <div class="interest-name">GPU Architecture</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">🖥️</span>
-                    <div class="interest-name">CPU Design</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">⚙️</span>
-                    <div class="interest-name">VLSI Design</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">✅</span>
-                    <div class="interest-name">RTL Verification</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">🔌</span>
-                    <div class="interest-name">SoC Architecture</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">🔋</span>
-                    <div class="interest-name">Power Analysis</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">💡</span>
-                    <div class="interest-name">Digital Logic</div>
-                </div>
-                <div class="interest-item">
-                    <span class="interest-emoji">🔬</span>
-                    <div class="interest-name">Chip Design</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section class="content-section" id="projects">
-            <div class="section-header">
-                <div class="section-icon">🚀</div>
-                <h2 class="section-title">Projects</h2>
-            </div>
-
-            <div class="projects-grid">
-                <a href="https://github.com/ganeshad2/4bit-alu" target="_blank" class="project-card">
-                    <div class="project-header blue"></div>
-                    <div class="project-body">
-                        <div class="project-name">4-bit ALU</div>
-                        <div class="project-tech">SystemVerilog</div>
-                        <div class="project-desc">Implemented a 4-bit Arithmetic-Logic Unit with adding, subtracting and logical operators AND/OR on Xilinx Vivado. Developed test-bench code and synthesized to Xilinx Artix 7 FPGA board.</div>
-                        <div class="project-link">
-                            View on GitHub →
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://github.com/ganeshad2/dual-port-ram" target="_blank" class="project-card">
-                    <div class="project-header red"></div>
-                    <div class="project-body">
-                        <div class="project-name">8-bit Dual Port RAM</div>
-                        <div class="project-tech">SystemVerilog</div>
-                        <div class="project-desc">Designed and implemented a dual-port memory using Verilog with read/write operations. Learned about resource utilization, Look up Tables (LUT), and RTL design principles.</div>
-                        <div class="project-link">
-                            View on GitHub →
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section class="content-section" id="contact">
-            <div class="section-header">
-                <div class="section-icon">📧</div>
-                <h2 class="section-title">Get in Touch</h2>
-            </div>
-
-            <div class="contact-grid">
-                <a href="resume.pdf" download class="contact-item">
-                    <div class="contact-icon blue">📄</div>
-                    <div class="contact-label">Resume</div>
-                </a>
-                <a href="https://linkedin.com/in/dinoyan" target="_blank" class="contact-item">
-                    <div class="contact-icon red">💼</div>
-                    <div class="contact-label">LinkedIn</div>
-                </a>
-                <a href="https://github.com/ganeshad2" target="_blank" class="contact-item">
-                    <div class="contact-icon green">💻</div>
-                    <div class="contact-label">GitHub</div>
-                </a>
-            </div>
-        </section>
+<section id="focus">
+  <div class="wrap">
+    <h2>Silicon focus.</h2>
+    <p class="lede">The parts of the stack I spend my time on, and want to go deeper in.</p>
+    <div class="bench">
+      <div class="cell"><div><i></i><b>RTL verification</b></div><p>UVM testbenches and coverage.</p></div>
+      <div class="cell"><div><i></i><b>SoC architecture</b></div><p>How blocks fit together on a chip.</p></div>
+      <div class="cell"><div><i></i><b>GPU architecture</b></div><p>Parallel compute at scale.</p></div>
+      <div class="cell"><div><i></i><b>CPU design</b></div><p>Pipelines, caches, and control.</p></div>
+      <div class="cell"><div><i></i><b>VLSI design</b></div><p>From logic to layout.</p></div>
+      <div class="cell"><div><i></i><b>Power analysis</b></div><p>Finding and cutting switching power.</p></div>
+      <div class="cell"><div><i></i><b>Digital logic</b></div><p>The fundamentals everything builds on.</p></div>
+      <div class="cell"><div><i></i><b>Chip design</b></div><p>Idea to tape-out.</p></div>
     </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-dots">
-                <div class="footer-dot" style="background: #4285f4;"></div>
-                <div class="footer-dot" style="background: #ea4335;"></div>
-                <div class="footer-dot" style="background: #fbbc04;"></div>
-                <div class="footer-dot" style="background: #34a853;"></div>
-            </div>
-            <div class="footer-text">Made with Google's design language</div>
-        </div>
-    </footer>
+<section class="grey" id="projects">
+  <div class="wrap">
+    <h2>Projects.</h2>
+    <p class="lede">Hardware designs built, simulated, and run on FPGA.</p>
+    <div class="projects">
+      <a class="proj" href="https://github.com/ganeshad2/4bit-alu" target="_blank" rel="noopener">
+        <span class="tag">SystemVerilog &middot; Xilinx Artix-7</span>
+        <h3>4-bit ALU</h3>
+        <p>A 4-bit arithmetic logic unit that adds, subtracts, and performs logical AND/OR. Built in Xilinx Vivado with a custom testbench, then synthesized to an Artix-7 FPGA board.</p>
+        <span class="more">View on GitHub &rsaquo;</span>
+      </a>
+      <a class="proj" href="https://github.com/ganeshad2/dual-port-ram" target="_blank" rel="noopener">
+        <span class="tag">SystemVerilog</span>
+        <h3>8-bit dual-port RAM</h3>
+        <p>A dual-port memory with independent read and write operations. Taught me resource utilization, look-up tables (LUTs), and core RTL design principles.</p>
+        <span class="more">View on GitHub &rsaquo;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:24px">Education.</h2>
+    <div class="edu">
+      <div>
+        <h3>Bachelor of Engineering, Computer Engineering</h3>
+        <p>McMaster University</p>
+      </div>
+      <time>April 2026</time>
+    </div>
+  </div>
+</section>
+
+<section class="dark contact" id="contact">
+  <div class="wrap">
+    <h2>Let&rsquo;s build something.</h2>
+    <div class="cta">
+      <a class="btn" href="https://linkedin.com/in/dinoyan" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ganeshad2" target="_blank" rel="noopener">GitHub</a>
+      <a class="more" href="resume.pdf" download>Resume &rsaquo;</a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Dinoyan. Toronto, Ontario.</footer>
 </body>
 </html>
