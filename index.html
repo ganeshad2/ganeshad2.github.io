@@ -76,6 +76,8 @@ h2{font-size:clamp(34px,5.5vw,56px);font-weight:700;letter-spacing:-.035em;line-
 .meta{color:#a1a1a6;font-size:14px;margin:10px 0 18px;display:flex;flex-wrap:wrap;gap:6px 20px}
 .live{display:inline-flex;align-items:center;gap:7px;color:#30d158}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#30d158}
+.prod{font-size:15px;color:#a1a1a6;margin-bottom:16px}
+.prod b{color:#f5f5f7;font-weight:600;margin-right:6px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{font:12px var(--mono);color:#d1d1d6;background:#2a2a2d;padding:5px 11px;border-radius:8px}
 
@@ -124,14 +126,12 @@ footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:cente
 <nav>
   <a class="brand" href="#top">Dinoyan</a>
   <a href="#experience">Experience</a>
-  <a href="#focus">Focus</a>
-  <a href="#projects">Projects</a>
   <a href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="top">
   <h1>Dinoyan.</h1>
-  <p class="sub">SoC design verification and hardware test engineer.</p>
+  <p class="sub">SoC Design Verification.</p>
   <p class="loc">Toronto, Ontario, Canada</p>
   <div class="cta">
     <a class="btn" href="resume.pdf" download>Download resume</a>
@@ -156,6 +156,7 @@ footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:cente
         <h3>SoC Design Verification Engineer</h3>
         <div class="org">AMD</div>
         <div class="meta"><span class="live">May 2026 &ndash; Present</span><span>Markham, ON</span></div>
+        <div class="prod"><b>Product</b>Datacenter GPUs</div>
         <div class="tags"><span>SystemVerilog</span><span>UVM</span><span>Synopsys VCS</span><span>Verdi</span><span>C++</span><span>Python</span></div>
       </div>
     </article>
@@ -166,6 +167,7 @@ footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:cente
         <h3>Manufacturing Test Engineering Intern</h3>
         <div class="org">Tesla</div>
         <div class="meta"><span>May 2025 &ndash; Sept 2025</span><span>Fremont, CA</span></div>
+        <div class="prod"><b>Product</b>Cybercab</div>
         <div class="tags"><span>Test Equipment Validation</span><span>Electrical Troubleshooting</span><span>CANape</span><span>Oscilloscope</span><span>Linux</span><span>UDS Diagnostics</span><span>Hardware Validation</span></div>
       </div>
     </article>
@@ -176,47 +178,10 @@ footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:cente
         <h3>SoC Design Verification &amp; Power Analysis Intern</h3>
         <div class="org">AMD</div>
         <div class="meta"><span>May 2024 &ndash; May 2025</span><span>Markham, ON</span></div>
+        <div class="prod"><b>Product</b>AMD Instinct MI450</div>
         <div class="tags"><span>SystemVerilog</span><span>C++</span><span>UVM</span><span>Synopsys VCS</span><span>Verdi</span><span>PowerArtist</span><span>Python</span><span>RTL Optimization</span></div>
       </div>
     </article>
-  </div>
-</section>
-
-<section id="focus">
-  <div class="wrap">
-    <h2>Silicon focus.</h2>
-    <p class="lede">The parts of the stack I spend my time on, and want to go deeper in.</p>
-    <div class="bench">
-      <div class="cell"><div><i></i><b>RTL verification</b></div><p>UVM testbenches and coverage.</p></div>
-      <div class="cell"><div><i></i><b>SoC architecture</b></div><p>How blocks fit together on a chip.</p></div>
-      <div class="cell"><div><i></i><b>GPU architecture</b></div><p>Parallel compute at scale.</p></div>
-      <div class="cell"><div><i></i><b>CPU design</b></div><p>Pipelines, caches, and control.</p></div>
-      <div class="cell"><div><i></i><b>VLSI design</b></div><p>From logic to layout.</p></div>
-      <div class="cell"><div><i></i><b>Power analysis</b></div><p>Finding and cutting switching power.</p></div>
-      <div class="cell"><div><i></i><b>Digital logic</b></div><p>The fundamentals everything builds on.</p></div>
-      <div class="cell"><div><i></i><b>Chip design</b></div><p>Idea to tape-out.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="grey" id="projects">
-  <div class="wrap">
-    <h2>Projects.</h2>
-    <p class="lede">Hardware designs built, simulated, and run on FPGA.</p>
-    <div class="projects">
-      <a class="proj" href="https://github.com/ganeshad2/4bit-alu" target="_blank" rel="noopener">
-        <span class="tag">SystemVerilog &middot; Xilinx Artix-7</span>
-        <h3>4-bit ALU</h3>
-        <p>A 4-bit arithmetic logic unit that adds, subtracts, and performs logical AND/OR. Built in Xilinx Vivado with a custom testbench, then synthesized to an Artix-7 FPGA board.</p>
-        <span class="more">View on GitHub &rsaquo;</span>
-      </a>
-      <a class="proj" href="https://github.com/ganeshad2/dual-port-ram" target="_blank" rel="noopener">
-        <span class="tag">SystemVerilog</span>
-        <h3>8-bit dual-port RAM</h3>
-        <p>A dual-port memory with independent read and write operations. Taught me resource utilization, look-up tables (LUTs), and core RTL design principles.</p>
-        <span class="more">View on GitHub &rsaquo;</span>
-      </a>
-    </div>
   </div>
 </section>
 
