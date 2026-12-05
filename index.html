@@ -37,7 +37,7 @@ nav a:hover{color:#000}
 .more:hover{text-decoration:underline}
 
 /* Chip */
-.chip-wrap{margin:72px auto 0;height:330px;display:flex;justify-content:center;align-items:flex-end}
+.chip-wrap{margin:56px auto 0;height:330px;display:flex;justify-content:center;align-items:flex-end}
 .chip{position:relative;width:min(340px,82vw);aspect-ratio:1;background:linear-gradient(145deg,#2a2a2d,#111113);border-radius:36px;
   box-shadow:0 40px 80px -20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);transform:translateY(34%) ;}
 .pins{position:absolute;background:repeating-linear-gradient(90deg,#a8a8ae 0 7px,transparent 7px 20px);opacity:.85}
@@ -57,6 +57,16 @@ nav a:hover{color:#000}
 .die small{position:absolute;bottom:12px;left:14px;font:11px var(--mono);color:#6aa9e8}
 .die em{position:absolute;top:12px;right:14px;font:11px var(--mono);color:#6aa9e8;font-style:normal}
 
+
+.scope{max-width:760px;margin:56px auto 0;background:var(--silicon);border-radius:24px;padding:28px 28px 20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.scope svg{display:block;width:100%;height:auto}
+.scope .lab text{font:11px var(--mono);fill:#8e8e93}
+.scope .grid path{stroke:#2a2a2d;stroke-dasharray:3 5;fill:none}
+.scope .d{fill:none;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease-out var(--t) forwards}
+.scope .v{font:10px var(--mono);fill:#e5e5ea;stroke:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.prod{font-size:15px;color:#a1a1a6;margin-bottom:16px}
+.prod b{color:#f5f5f7;font-weight:600;margin-right:6px}
 /* Sections */
 section{padding:110px 22px}
 .wrap{max-width:980px;margin:0 auto}
@@ -113,12 +123,13 @@ h2{font-size:clamp(34px,5.5vw,56px);font-weight:700;letter-spacing:-.035em;line-
 footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:center;padding:24px 22px;border-top:1px solid var(--line)}
 
 @media(max-width:700px){
+  .scope{padding:18px 14px 12px}
   nav{gap:18px}nav .brand{display:none}
   .role{grid-template-columns:1fr;padding:28px}
   section{padding:80px 22px}
   .chip-wrap{height:280px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.die::after{animation:none}.proj{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.die::after{animation:none}.scope .d{animation:none;stroke-dashoffset:0}.proj{transition:none}}
 </style>
 </head>
 <body>
@@ -137,6 +148,20 @@ footer{background:var(--panel);color:var(--mute);font-size:12px;text-align:cente
     <a class="btn" href="resume.pdf" download>Download resume</a>
     <a class="more" href="#experience">See experience &rsaquo;</a>
   </div>
+<figure class="scope" aria-label="Simulated timing diagram with clock, reset, valid and data signals">
+    <svg viewBox="0 0 720 220" role="img">
+      <g class="lab"><text x="0" y="37">clk</text><text x="0" y="87">rst_n</text><text x="0" y="137">valid</text><text x="0" y="187">data[7:0]</text></g>
+      <g class="grid"><path d="M250 8V212M530 8V212" /></g>
+      <path d="M90 45 L110 45 L110 20 L130 20 L130 45 L150 45 L150 20 L170 20 L170 45 L190 45 L190 20 L210 20 L210 45 L230 45 L230 20 L250 20 L250 45 L270 45 L270 20 L290 20 L290 45 L310 45 L310 20 L330 20 L330 45 L350 45 L350 20 L370 20 L370 45 L390 45 L390 20 L410 20 L410 45 L430 45 L430 20 L450 20 L450 45 L470 45 L470 20 L490 20 L490 45 L510 45 L510 20 L530 20 L530 45 L550 45 L550 20 L570 20 L570 45 L590 45 L590 20 L610 20 L610 45 L630 45 L630 20 L650 20 L650 45 L670 45 L670 20 L690 20 L690 45" pathLength="1" class="d" style="stroke:#2997ff;--t:0s"/>
+      <path d="M90 95 H170 V70 H690" pathLength="1" class="d" style="stroke:#ff9f0a;--t:.9s"/>
+      <path d="M90 145 H250 V120 H530 V145 H690" pathLength="1" class="d" style="stroke:#30d158;--t:1.8s"/>
+      <g style="stroke:#e5e5ea">
+        <path d="M90 183 H250" pathLength="1" class="d" style="--t:2.7s"/>
+        <path d="M250 183 L258 165 H382 L390 183 L382 201 H258 Z" pathLength="1" class="d" style="--t:3.4s"/><text x="320" y="187" text-anchor="middle" class="v">0xA5</text><path d="M390 183 L398 165 H522 L530 183 L522 201 H398 Z" pathLength="1" class="d" style="--t:3.4s"/><text x="460" y="187" text-anchor="middle" class="v">0x3C</text>
+        <path d="M530 183 H690" pathLength="1" class="d" style="--t:3.8s"/>
+      </g>
+    </svg>
+  </figure>
   <div class="chip-wrap" aria-hidden="true">
     <div class="chip">
       <div class="pins t"></div><div class="pins b"></div><div class="pins l"></div><div class="pins r"></div>
